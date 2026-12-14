@@ -377,6 +377,7 @@ e81a5f: Pull complete   foss-united/lucknow
             <li><span><span class="k">RUN</span> <span class="v">make dsa oop dbms os</span>                        <span class="c"># the core CS, done properly</span></span></li>
             <li><span><span class="k">RUN</span> <span class="v">pip install fastapi scikit-learn librosa essentia</span>   <span class="c"># ContainerMind, Ambit</span></span></li>
             <li><span><span class="k">RUN</span> <span class="v">npm install react next express</span>               <span class="c"># Ambit, ContainerMind dashboard</span></span></li>
+            <li><span><span class="k">RUN</span> <span class="v">npm install vite comlink zod pdf-lib</span>        <span class="c"># FormReady, all in the browser</span></span></li>
             <li><span><span class="k">ADD</span> <span class="v">postgres/ mongodb/ /var/lib/data/</span>           <span class="c"># jobq: retries + dead letters</span></span></li>
             <li><span><span class="k">RUN</span> <span class="v">docker compose up --inject-faults</span>           <span class="c"># ContainerMind: 155 episodes</span></span></li>
             <li><span><span class="k">COPY</span> <span class="v">osm/ fabdem/ sentinel-1/ /data/flood/</span>      <span class="c"># Flood Cutoff: 49,012 junctions</span></span></li>
@@ -461,7 +462,7 @@ e81a5f: Pull complete   foss-united/lucknow
 const CONFIG = {
   email:    "prasoonk2810@gmail.com",
   linkedin: "https://www.linkedin.com/in/prasoon-kundu-772809294/",
-  resume:   "https://drive.google.com/file/d/1kLvdv7gm1hCvWT8NwdyP6bbaXnyEORar/view?usp=sharing",
+  resume:   "Prasoon_Kundu_Resume.pdf",
   github:   "https://github.com/CoderKundu"
 };
 
@@ -515,15 +516,19 @@ const PROJECTS = [
       "Bufferbloat grading and three-state verdicts instead of one scary number"],
     limits:"Accuracy limits are documented in the README, so users know when a browser test can't be trusted.",
     links:[["Live site","https://net-speedtest.netlify.app"],["Code on GitHub","https://github.com/CoderKundu/internet-speed-test"]] },
-  { id:"fr", name:"FormReady", serial:"000065", size:"22G1", color:"var(--ink-2)", status:["transit","In transit"],
-    line:"Gets exam-portal photos, signatures and PDFs past upload rules without uploading them anywhere.",
-    stack:["Browser-only","Cloudflare Pages"],
+  { id:"fr", name:"FormReady", serial:"000065", size:"22G1", color:"var(--ink-2)", status:["live","Live"],
+    line:"Turns a phone photo, a signature on paper and your PDFs into files that pass exam-portal upload rules, without uploading them anywhere.",
+    stack:["React","TypeScript","Web Workers","MediaPipe","Ghostscript WASM","Cloudflare"],
     built:[
-      "Runs entirely in the browser, so files never leave the device",
-      "Presets for SSC, UPSC, NTA, IBPS and UPSSSC upload rules",
-      "Shipping to real users on Cloudflare Pages"],
-    limits:"Being built now. ETA 18 Nov 2026.",
-    links:[] }
+      "Presets for IBPS PO, JEE (Main), NEET (UG), SSC CGL, UPSC and UPSSSC: one JSON file per exam, checked by a Zod schema and dated to the official notice",
+      "Photos auto-cropped around the face with MediaPipe, with an optional white background; signatures lifted off the paper with adaptive thresholding and connected components",
+      "Hits a KB limit exactly: binary search over JPEG quality, stepped resolutions for PDFs compressed by Ghostscript compiled to WebAssembly",
+      "Every finished file is read back and checked rule by rule: type, size, dimensions, resolution, file name and page size",
+      "Heavy work runs in a Web Worker via Comlink that recovers from crashes and hangs; the two ~15 MB engines load only when needed",
+      "Privacy proven, not promised: a repeatable check drives a real browser through every tool and records each network request, all plain GETs for the site's own files",
+      "Installable PWA that works offline"],
+    limits:"Checked against published rules, not yet tried on the live portals. Tested on studio portraits and drawn signatures, not yet on a range of real phone photos. No HEIC support, and it can't take the live photo some portals ask for.",
+    links:[["Live site","https://formready.prasoonk2810.workers.dev"],["Code on GitHub","https://github.com/CoderKundu/formready"]] }
 ];
 
 /* ISO 6346 check digit */
